@@ -1,0 +1,57 @@
+﻿<Window x:Class="Exam.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Exam.ViewModels"
+        Title="Решение СЛАУ методом Зейделя" Height="700" Width="800">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Введите коэффициенты (каждая строка: a1 a2 ... an = b)" 
+                   FontWeight="Bold" Margin="0,0,0,5"/>
+
+        <TextBox Grid.Row="1" Text="{Binding Matrix}" TextWrapping="Wrap" Height="120" 
+                 AcceptsReturn="True" Margin="0,0,0,10"/>
+
+        <!-- Прогресс -->
+        <TextBlock Grid.Row="2" Text="{Binding Progress}" Margin="0,0,0,5" 
+                   FontWeight="Bold" Foreground="Blue"/>
+
+        <!-- Окно вывода итераций -->
+        <GroupBox Grid.Row="3" Header="Ход вычислений (итерации)" Margin="0,0,0,10">
+            <ScrollViewer MaxHeight="200">
+                <TextBox Text="{Binding IterationsLog}" TextWrapping="Wrap" 
+                         IsReadOnly="True" FontFamily="Consolas" FontSize="12"/>
+            </ScrollViewer>
+        </GroupBox>
+
+        <!-- Результат -->
+        <GroupBox Grid.Row="4" Header="Финальное решение" Margin="0,0,0,10">
+            <TextBox Text="{Binding Solution}" TextWrapping="Wrap" 
+                     IsReadOnly="True" MinHeight="80" FontFamily="Consolas" FontSize="12"/>
+        </GroupBox>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+            <Button Content="▶ Решить" Command="{Binding SolveCommand}" Width="100" Margin="5"/>
+            <Button Content="🗑 Очистить" Command="{Binding ClearCommand}" Width="100" Margin="5"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="6" Text="Пример ввода:" FontWeight="Bold" Margin="0,10,0,0"/>
+        <TextBlock Grid.Row="7" Text="4 1 1 = 6&#x0a;1 5 2 = 15&#x0a;1 2 4 = 12" 
+                   FontFamily="Consolas" Margin="0,5,0,0"/>
+    </Grid>
+</Window>
